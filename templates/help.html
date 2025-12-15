@@ -1,0 +1,249 @@
+{% extends 'base.html' %}
+
+{% block title %}How to Claim an Item - Campus Lost & Found{% endblock %}
+
+{% block content %}
+<div class="help-page py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Page Header -->
+                <div class="text-center mb-5">
+                    <div class="bg-primary bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                        style="width: 80px; height: 80px;">
+                        <i class="bi bi-question-circle text-primary display-4"></i>
+                    </div>
+                    <h2 class="fw-bold">How to Claim an Item</h2>
+                    <p class="text-muted">Step-by-step guide for claiming lost items and managing claims</p>
+                </div>
+
+                <!-- For Claimants -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-success bg-opacity-10 border-0">
+                        <h4 class="mb-0 fw-semibold">
+                            <i class="bi bi-person-check text-success me-2"></i>
+                            For Item Owners (Claiming Your Lost Item)
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-muted mb-4">If someone found your lost item, follow these steps to claim it:</p>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="step-number bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+                                        style="width: 40px; height: 40px;">
+                                        <strong>1</strong>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-semibold mb-1">Browse Found Items</h6>
+                                        <p class="text-muted small mb-0">Go to <a
+                                                href="{{ url_for('browse_items') }}?type=found">Browse Items</a> and
+                                            filter by "Found" items.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="step-number bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+                                        style="width: 40px; height: 40px;">
+                                        <strong>2</strong>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-semibold mb-1">Search for Your Item</h6>
+                                        <p class="text-muted small mb-0">Use search or filter by category to find your
+                                            item.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="step-number bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+                                        style="width: 40px; height: 40px;">
+                                        <strong>3</strong>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-semibold mb-1">View Item Details</h6>
+                                        <p class="text-muted small mb-0">Click "View Details" to see full item
+                                            information.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="step-number bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+                                        style="width: 40px; height: 40px;">
+                                        <strong>4</strong>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-semibold mb-1">Click "Claim This Item"</h6>
+                                        <p class="text-muted small mb-0">If it's your item, click the claim button.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="step-number bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+                                        style="width: 40px; height: 40px;">
+                                        <strong>5</strong>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-semibold mb-1">Provide Proof of Ownership</h6>
+                                        <p class="text-muted small mb-0">Describe unique features, scratches, stickers,
+                                            or contents.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="step-number bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+                                        style="width: 40px; height: 40px;">
+                                        <strong>6</strong>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-semibold mb-1">Wait for Approval</h6>
+                                        <p class="text-muted small mb-0">The finder will review and approve your claim.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-success mt-4 mb-0">
+                            <i class="bi bi-lightbulb me-2"></i>
+                            <strong>Tip:</strong> Be as specific as possible about unique identifying marks - this helps
+                            verify ownership!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- For Finders -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-primary bg-opacity-10 border-0">
+                        <h4 class="mb-0 fw-semibold">
+                            <i class="bi bi-hand-thumbs-up text-primary me-2"></i>
+                            For Finders (Managing Claims on Your Found Item)
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <p class="text-muted mb-4">If you reported a found item and someone claims it:</p>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="step-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+                                        style="width: 40px; height: 40px;">
+                                        <strong>1</strong>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-semibold mb-1">Go to Your Dashboard</h6>
+                                        <p class="text-muted small mb-0">Visit <a href="{{ url_for('dashboard') }}">My
+                                                Dashboard</a> to see your items.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="step-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+                                        style="width: 40px; height: 40px;">
+                                        <strong>2</strong>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-semibold mb-1">View Item with Claims</h6>
+                                        <p class="text-muted small mb-0">Click on an item to see pending claims.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="step-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+                                        style="width: 40px; height: 40px;">
+                                        <strong>3</strong>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-semibold mb-1">Review Claim Details</h6>
+                                        <p class="text-muted small mb-0">Check the message and proof of ownership.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex">
+                                    <div class="step-number bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 flex-shrink-0"
+                                        style="width: 40px; height: 40px;">
+                                        <strong>4</strong>
+                                    </div>
+                                    <div>
+                                        <h6 class="fw-semibold mb-1">Approve or Reject</h6>
+                                        <p class="text-muted small mb-0">Click <span class="badge bg-success">✓</span>
+                                            to approve or <span class="badge bg-danger">✗</span> to reject.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info mt-4 mb-0">
+                            <i class="bi bi-envelope me-2"></i>
+                            <strong>After approving:</strong> Contact the claimant via their email to arrange item
+                            pickup.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Claim Status -->
+                <div class="card border-0 shadow-sm mb-4">
+                    <div class="card-header bg-warning bg-opacity-10 border-0">
+                        <h4 class="mb-0 fw-semibold">
+                            <i class="bi bi-info-circle text-warning me-2"></i>
+                            Claim Status Guide
+                        </h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-warning bg-opacity-10 rounded">
+                                    <span class="badge bg-warning text-dark fs-6 mb-2">
+                                        <i class="bi bi-clock me-1"></i>Pending
+                                    </span>
+                                    <p class="mb-0 small text-muted">Awaiting review by the item reporter</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-success bg-opacity-10 rounded">
+                                    <span class="badge bg-success fs-6 mb-2">
+                                        <i class="bi bi-check-circle me-1"></i>Approved
+                                    </span>
+                                    <p class="mb-0 small text-muted">Ownership verified, arrange pickup</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center p-3 bg-danger bg-opacity-10 rounded">
+                                    <span class="badge bg-danger fs-6 mb-2">
+                                        <i class="bi bi-x-circle me-1"></i>Rejected
+                                    </span>
+                                    <p class="mb-0 small text-muted">Claim was not accepted</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="text-center">
+                    <h5 class="fw-semibold mb-3">Quick Actions</h5>
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="{{ url_for('browse_items') }}?type=found" class="btn btn-success btn-lg">
+                            <i class="bi bi-search me-2"></i>Browse Found Items
+                        </a>
+                        <a href="{{ url_for('my_claims') }}" class="btn btn-primary btn-lg">
+                            <i class="bi bi-hand-index me-2"></i>View My Claims
+                        </a>
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-speedometer2 me-2"></i>Go to Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

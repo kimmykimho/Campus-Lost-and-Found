@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Report {{ item_type|capitalize }} Item - Campus Lost & Found{% endblock %}
+
+{% block content %}
+<div class="report-page py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Page Header -->
+                <div class="text-center mb-4">
+                    <div class="bg-{{ 'danger' if item_type == 'lost' else 'success' }} bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                        style="width: 80px; height: 80px;">
+                        <i
+                            class="bi bi-{{ 'emoji-frown text-danger' if item_type == 'lost' else 'emoji-smile text-success' }} display-4"></i>
+                    </div>
+                    <h2 class="fw-bold">Report {{ item_type|capitalize }} Item</h2>
+                    <p class="text-muted">
+                        {% if item_type == 'lost' %}
+                        Lost something? Fill out this form so others can help you find it.
+                        {% else %}
+                        Found something? Report it here so the owner can claim it.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <!-- Report Form -->
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body p-4 p-lg-5">
+                        <form action="{{ url_for('report_item', item_type=item_type) }}" method="POST"
+                            enctype="multipart/form-data">
+                            <!-- Item Title -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Item Name <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" name="title"
+                                    placeholder="e.g., Blue Backpack, iPhone 14, Student ID Card" required>
+                            </div>
+
+                            <!-- Category and Date Row -->
+                            <div class="row mb-4">
+                                <div class="col-md-6 mb-3 mb-md-0">
+                                    <label class="form-label fw-semibold">Category <span
+                                            class="text-danger">*</span></label>
+                                    <select class="form-select form-select-lg" name="category" required>
+                                        <option value="">Select a category</option>
+                                        {% for cat in categories %}
+                                        <option value="{{ cat }}">{{ cat }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Date {{ 'Lost' if item_type == 'lost' else
+                                        'Found' }}</label>
+                                    <input type="date" class="form-control form-control-lg" name="date_lost_found">
+                                </div>
+                            </div>
+
+                            <!-- Location -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Location <span
+                                        class="text-danger">*</span></label>
+                                <input type="text" class="form-control form-control-lg" name="location"
+                                    placeholder="e.g., Library 2nd Floor, Engineering Building Room 101, Cafeteria"
+                                    required>
+                                <small class="text-muted">Be as specific as possible about where the item was {{ 'lost'
+                                    if item_type == 'lost' else 'found' }}.</small>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Description</label>
+                                <textarea class="form-control" name="description" rows="4"
+                                    placeholder="Provide a detailed description of the item including color, brand, size, any unique features..."></textarea>
+                            </div>
+
+                            <!-- Image Upload -->
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold">Photo (Optional)</label>
+                                <div class="upload-area border-2 border-dashed rounded p-4 text-center" id="uploadArea">
+                                    <input type="file" class="d-none" name="image" id="imageInput" accept="image/*">
+                                    <div id="uploadPlaceholder">
+                                        <i class="bi bi-cloud-upload display-4 text-muted mb-2"></i>
+                                        <p class="text-muted mb-2">Drag and drop an image here, or</p>
+                                        <button type="button" class="btn btn-outline-primary"
+                                            onclick="document.getElementById('imageInput').click()">
+                                            <i class="bi bi-image me-1"></i>Choose File
+                                        </button>
+                                        <p class="text-muted small mt-2 mb-0">Supported: PNG, JPG, GIF (Max 16MB)</p>
+                                    </div>
+                                    <div id="imagePreview" class="d-none">
+                                        <img src="" alt="Preview" class="img-fluid rounded mb-2"
+                                            style="max-height: 200px;">
+                                        <button type="button" class="btn btn-outline-danger btn-sm"
+                                            onclick="clearImage()">
+                                            <i class="bi bi-x me-1"></i>Remove
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary btn-lg">
+                                    <i class="bi bi-arrow-left me-1"></i>Cancel
+                                </a>
+                                <button type="submit"
+                                    class="btn btn-{{ 'danger' if item_type == 'lost' else 'success' }} btn-lg">
+                                    <i class="bi bi-send me-1"></i>Submit Report
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    const imageInput = document.getElementById('imageInput');
+    const uploadArea = document.getElementById('uploadArea');
+    const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+    const imagePreview = document.getElementById('imagePreview');
+
+    // Handle file selection
+    imageInput.addEventListener('change', function (e) {
+        if (this.files && this.files[0]) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                imagePreview.querySelector('img').src = e.target.result;
+                uploadPlaceholder.classList.add('d-none');
+                imagePreview.classList.remove('d-none');
+            };
+            reader.readAsDataURL(this.files[0]);
+        }
+    });
+
+    // Clear image
+    function clearImage() {
+        imageInput.value = '';
+        imagePreview.classList.add('d-none');
+        uploadPlaceholder.classList.remove('d-none');
+    }
+
+    // Drag and drop
+    uploadArea.addEventListener('dragover', function (e) {
+        e.preventDefault();
+        this.classList.add('bg-light');
+    });
+
+    uploadArea.addEventListener('dragleave', function (e) {
+        e.preventDefault();
+        this.classList.remove('bg-light');
+    });
+
+    uploadArea.addEventListener('drop', function (e) {
+        e.preventDefault();
+        this.classList.remove('bg-light');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            imageInput.files = e.dataTransfer.files;
+            const event = new Event('change');
+            imageInput.dispatchEvent(event);
+        }
+    });
+</script>
+{% endblock %}
+{% endblock %}

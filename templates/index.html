@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+
+{% block title %}Campus Lost & Found - Home{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+    <div class="container">
+        <div class="row align-items-center min-vh-50">
+            <div class="col-lg-6 text-white mb-4 mb-lg-0">
+                <h1 class="display-4 fw-bold mb-3">
+                    Lost Something?<br>
+                    <span class="text-warning">We'll Help You Find It!</span>
+                </h1>
+                <p class="lead mb-4">
+                    Campus Lost & Found connects you with your missing items.
+                    Report what you've lost or found, and let our community help reunite belongings with their owners.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="{{ url_for('report_item', item_type='lost') }}" class="btn btn-warning btn-lg">
+                        <i class="bi bi-emoji-frown me-2"></i>Report Lost Item
+                    </a>
+                    <a href="{{ url_for('report_item', item_type='found') }}" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-emoji-smile me-2"></i>Report Found Item
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <div class="hero-stats">
+                    <div class="row g-4">
+                        <div class="col-6">
+                            <div class="stat-card glass-card p-4 rounded-4">
+                                <i class="bi bi-box-seam display-4 text-warning mb-2"></i>
+                                <h2 class="fw-bold mb-0">{{ stats.total_lost }}</h2>
+                                <p class="mb-0 small">Lost Items</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-card glass-card p-4 rounded-4">
+                                <i class="bi bi-hand-thumbs-up display-4 text-success mb-2"></i>
+                                <h2 class="fw-bold mb-0">{{ stats.total_found }}</h2>
+                                <p class="mb-0 small">Found Items</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-card glass-card p-4 rounded-4">
+                                <i class="bi bi-check-circle display-4 text-info mb-2"></i>
+                                <h2 class="fw-bold mb-0">{{ stats.total_claimed }}</h2>
+                                <p class="mb-0 small">Reunited</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="stat-card glass-card p-4 rounded-4">
+                                <i class="bi bi-people display-4 text-primary mb-2"></i>
+                                <h2 class="fw-bold mb-0">{{ stats.total_users }}</h2>
+                                <p class="mb-0 small">Users</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Search Section -->
+<section class="search-section py-4 bg-light">
+    <div class="container">
+        <form action="{{ url_for('browse_items') }}" method="GET" class="row g-3 align-items-end">
+            <div class="col-md-5">
+                <label class="form-label fw-semibold">Search Items</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                    <input type="text" class="form-control" name="search"
+                        placeholder="Search by name, description, or location...">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Type</label>
+                <select class="form-select" name="type">
+                    <option value="">All Types</option>
+                    <option value="lost">Lost Items</option>
+                    <option value="found">Found Items</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label fw-semibold">Category</label>
+                <select class="form-select" name="category">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat }}">{{ cat }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-primary w-100">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<!-- Recent Lost Items -->
+<section class="recent-items py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0">
+                <i class="bi bi-emoji-frown text-danger me-2"></i>Recently Lost
+            </h2>
+            <a href="{{ url_for('browse_items') }}?type=lost" class="btn btn-outline-danger">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        {% if recent_lost %}
+        <div class="row g-4">
+            {% for item in recent_lost %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card item-card h-100 border-0 shadow-sm hover-lift">
+                    <div class="position-relative">
+                        {% if item.image_path %}
+                        <img src="{{ url_for('static', filename='uploads/' + item.image_path) }}" class="card-img-top"
+                            alt="{{ item.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <div class="card-img-top bg-gradient-secondary d-flex align-items-center justify-content-center"
+                            style="height: 200px;">
+                            <i class="bi bi-image text-white display-1 opacity-50"></i>
+                        </div>
+                        {% endif %}
+                        <span class="badge bg-danger position-absolute top-0 start-0 m-2">Lost</span>
+                        <span class="badge bg-dark position-absolute top-0 end-0 m-2">{{ item.category }}</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-semibold">{{ item.title }}</h5>
+                        <p class="card-text text-muted small">
+                            <i class="bi bi-geo-alt me-1"></i>{{ item.location }}
+                        </p>
+                        <p class="card-text text-muted small mb-0">
+                            {{ item.description[:80] }}{% if item.description|length > 80 %}...{% endif %}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pt-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>{{ item.created_at[:10] }}
+                            </small>
+                            <a href="{{ url_for('item_detail', item_id=item.id) }}"
+                                class="btn btn-sm btn-outline-primary">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-inbox display-1"></i>
+            <p class="mt-3">No lost items reported yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- Recent Found Items -->
+<section class="recent-items py-5 bg-light">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold mb-0">
+                <i class="bi bi-emoji-smile text-success me-2"></i>Recently Found
+            </h2>
+            <a href="{{ url_for('browse_items') }}?type=found" class="btn btn-outline-success">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+            </a>
+        </div>
+        {% if recent_found %}
+        <div class="row g-4">
+            {% for item in recent_found %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card item-card h-100 border-0 shadow-sm hover-lift">
+                    <div class="position-relative">
+                        {% if item.image_path %}
+                        <img src="{{ url_for('static', filename='uploads/' + item.image_path) }}" class="card-img-top"
+                            alt="{{ item.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <div class="card-img-top bg-gradient-secondary d-flex align-items-center justify-content-center"
+                            style="height: 200px;">
+                            <i class="bi bi-image text-white display-1 opacity-50"></i>
+                        </div>
+                        {% endif %}
+                        <span class="badge bg-success position-absolute top-0 start-0 m-2">Found</span>
+                        <span class="badge bg-dark position-absolute top-0 end-0 m-2">{{ item.category }}</span>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title fw-semibold">{{ item.title }}</h5>
+                        <p class="card-text text-muted small">
+                            <i class="bi bi-geo-alt me-1"></i>{{ item.location }}
+                        </p>
+                        <p class="card-text text-muted small mb-0">
+                            {{ item.description[:80] }}{% if item.description|length > 80 %}...{% endif %}
+                        </p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 pt-0">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>{{ item.created_at[:10] }}
+                            </small>
+                            <a href="{{ url_for('item_detail', item_id=item.id) }}"
+                                class="btn btn-sm btn-outline-success">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="text-center py-5 text-muted">
+            <i class="bi bi-inbox display-1"></i>
+            <p class="mt-3">No found items reported yet.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="how-it-works py-5">
+    <div class="container">
+        <h2 class="text-center fw-bold mb-5">How It Works</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="step-icon bg-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                        style="width: 80px; height: 80px;">
+                        <i class="bi bi-pencil-square display-5"></i>
+                    </div>
+                    <h5 class="fw-semibold">1. Report</h5>
+                    <p class="text-muted">Report a lost or found item with detailed description, location, and photo.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="step-icon bg-warning text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                        style="width: 80px; height: 80px;">
+                        <i class="bi bi-search display-5"></i>
+                    </div>
+                    <h5 class="fw-semibold">2. Match</h5>
+                    <p class="text-muted">Browse items or wait for someone to claim yours. Our system helps match lost
+                        and found items.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="step-icon bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3"
+                        style="width: 80px; height: 80px;">
+                        <i class="bi bi-check-circle display-5"></i>
+                    </div>
+                    <h5 class="fw-semibold">3. Reunite</h5>
+                    <p class="text-muted">Verify ownership and arrange pickup. Your item is returned safely!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
