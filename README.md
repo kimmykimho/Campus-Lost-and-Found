@@ -9,6 +9,48 @@ A modern, responsive web application for managing lost and found items on campus
 
 ---
 
+## 📌 Project Objectives
+
+The primary objectives of this Campus Lost and Found Management System are:
+
+1. **Streamline Lost Item Reporting** - Provide a centralized platform where students, faculty, and staff can easily report lost or found items with detailed descriptions and images.
+
+2. **Facilitate Item Recovery** - Enable efficient matching between lost items and found items through a searchable database with filtering capabilities.
+
+3. **Implement Secure Claim Verification** - Establish a claim process where item finders can verify ownership through proof descriptions before returning items.
+
+4. **Provide Administrative Oversight** - Give campus administrators tools to manage users, monitor item reports, and resolve disputes.
+
+5. **Ensure Accessibility** - Create a responsive, mobile-friendly interface accessible from any device on campus.
+
+---
+
+## 📚 Significance of the Study
+
+### Problem Statement
+Every year, thousands of personal belongings are lost on college and university campuses. Traditional lost and found systems rely on physical bulletin boards or manual record-keeping, which are:
+- Inefficient and time-consuming
+- Limited in reach and visibility
+- Prone to human error and miscommunication
+- Difficult to search through
+
+### Impact and Benefits
+
+| Stakeholder | Benefits |
+|-------------|----------|
+| **Students** | Quick reporting, easy browsing, claim tracking, higher recovery rates |
+| **Faculty/Staff** | Efficient item management, reduced administrative burden |
+| **Campus Security** | Centralized database, audit trails, statistical insights |
+| **Administration** | Reduced operational costs, improved campus services |
+
+### Key Contributions
+- **Digital Transformation**: Modernizes the traditional lost and found process using web technology
+- **Community Building**: Encourages honesty and mutual help within the campus community
+- **Data-Driven Insights**: Provides statistics on commonly lost items, locations, and recovery rates
+- **Scalable Solution**: Can be adopted by any educational institution with minimal customization
+
+---
+
 ## ✨ Features
 
 ### 👤 User Features
